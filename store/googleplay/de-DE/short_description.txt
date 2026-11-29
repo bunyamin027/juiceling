@@ -1,0 +1,1 @@
+3D-Ladebildschirm & Live-Hintergrund mit Akku-Prozent. Startet beim Einstecken.

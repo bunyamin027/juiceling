@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_title">Juiceling ist bereit</string>
+    <string name="service_text">Öffnet deine Welt beim Anstecken.</string>
+    <string name="plug_title">Ladegerät verbunden</string>
+    <string name="plug_text">Tippe, um deine Lade-Show zu starten.</string>
+    <string name="channel_service">Ladegerät-Wächter</string>
+    <string name="channel_plug">Ladegerät verbunden</string>
+    <string name="wallpaper_description">Deine Juiceling-Welt, lebendig auf dem Startbildschirm.</string>
+</resources>

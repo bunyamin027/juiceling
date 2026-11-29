@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_title">Juiceling hazır</string>
+    <string name="service_text">Şarja takınca dünyanı açar.</string>
+    <string name="plug_title">Şarj takıldı</string>
+    <string name="plug_text">Şarj gösterini başlatmak için dokun.</string>
+    <string name="channel_service">Şarj takibi</string>
+    <string name="channel_plug">Şarj takıldı</string>
+    <string name="wallpaper_description">Juiceling dünyan, ana ekranında canlı.</string>
+</resources>

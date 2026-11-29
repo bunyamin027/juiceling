@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_title">Juiceling جاهز</string>
+    <string name="service_text">يفتح عالمك عند توصيل الشاحن.</string>
+    <string name="plug_title">تم توصيل الشاحن</string>
+    <string name="plug_text">اضغط لبدء عرض الشحن.</string>
+    <string name="channel_service">مراقبة الشاحن</string>
+    <string name="channel_plug">تم توصيل الشاحن</string>
+    <string name="wallpaper_description">عالم Juiceling حيّ على شاشتك الرئيسية.</string>
+</resources>

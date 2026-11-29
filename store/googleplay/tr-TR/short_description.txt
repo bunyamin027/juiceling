@@ -1,0 +1,1 @@
+Pil yüzdeli 3D şarj ekranı ve canlı duvar kağıdı. Şarja takınca kendisi açılır.

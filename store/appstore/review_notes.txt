@@ -1,0 +1,21 @@
+Thank you for reviewing Juiceling.
+
+No account or login is needed.
+
+WHAT THE APP DOES
+Juiceling shows a full-screen, real-time 3D charging animation that reacts to the device's battery level (UIDevice batteryLevel/batteryState). It also offers a Lock Screen Live Activity, Home/Lock Screen/StandBy battery widgets, and optional "healthy charging" notifications (80% alert, weekly summary).
+
+HOW TO TEST
+1. Launch the app and go through the short onboarding (5 screens).
+2. On the paywall you can start the free trial with a Sandbox account, or use "Restore Purchases".
+3. In the gallery tap any world, then "Use for charging".
+4. Connect a charger: the charging show opens while the app is in the foreground. Tap the screen to show controls; tap X to close.
+5. Optional – automatic opening when the app is closed: the app guides the user to create a personal Shortcuts automation ("When charger is connected → Charging World"). This uses the public App Intents API (shortcut "Charging World"); iOS asks the user to confirm. Settings > Automation & lock screen > "Run setup again" repeats the guide, including a test step.
+6. Live Activity: Settings > Automation & lock screen > enable "Live Activity", then plug in and lock the device.
+7. Widgets: add the "Juiceling" widget from the Home Screen widget gallery.
+
+DIFFERENTIATION (4.3)
+All 110 scenes are original real-time GPU shaders written for this app (no video files, no templates). The app includes a healthy-charging reward system that unlocks scenes early when the user unplugs between 80–90%.
+
+IN-APP PURCHASES
+Subscription group "Juiceling Pro": juiceling_monthly, juiceling_yearly (3-day free trial), plus non-consumable juiceling_lifetime. Restore Purchases is on the paywall and in Settings.

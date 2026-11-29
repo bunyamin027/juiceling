@@ -1,0 +1,278 @@
+{
+  "@@locale": "en",
+  "appTitle": "Juiceling",
+  "worldsTitle": "Worlds",
+  "worldsCount": "{count} worlds",
+  "charge": "Charge",
+  "unlocksOn": "Unlocks {date}",
+  "tiltHint": "Tilt your phone or drag to play",
+  "collection_calm": "Calm",
+  "collection_cosmos": "Cosmos",
+  "collection_retro": "Retro",
+  "collection_ocean": "Ocean",
+  "collection_forest": "Forest",
+  "collection_neon": "Neon",
+  "collection_sunset": "Sunset",
+  "collection_crystal": "Crystal",
+  "collection_mech": "Mechanica",
+  "collection_candy": "Candy",
+  "collection_mono": "Mono",
+  "@worldsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@unlocksOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "all": "All",
+  "charging": "Charging",
+  "notCharging": "Not charging",
+  "fullyCharged": "Fully charged",
+  "fullIn": "Full in {time}",
+  "durHm": "{h} h {m} min",
+  "durM": "{m} min",
+  "useForCharging": "Use for charging",
+  "inUse": "In use",
+  "settings": "Settings",
+  "autoOpen": "Open when charger connects",
+  "autoOpenHint": "Runs a small background service with a notification.",
+  "overlayPermission": "Display over other apps",
+  "overlayHint": "Without it, a notification opens the show.",
+  "granted": "Allowed",
+  "allow": "Allow",
+  "iosAutomationTitle": "Shortcuts automation",
+  "openShortcuts": "Open Shortcuts",
+  "nightDim": "Screen dims after",
+  "nextWorld": "Next world",
+  "@fullIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@durHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "@durM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "liveActivity": "Lock screen card",
+  "liveActivityHint": "Shows charge level on the lock screen and in the Dynamic Island while charging.",
+  "iosStep1": "Open the Shortcuts app and tap Automation.",
+  "iosStep2": "Tap + and choose Charger.",
+  "iosStep3": "Select Is Connected and Run Immediately. Turn off Notify When Run.",
+  "iosStep4": "Tap Next, search for Juiceling and pick Charging World (⚡).",
+  "iosStep5": "Done. Plug in your phone to test it.",
+  "setLiveWallpaper": "Set as live wallpaper",
+  "rewardsTitle": "Healthy charging",
+  "healthyUnplugsTitle": "Unplug at 80–90%",
+  "healthyUnplugsHint": "Unplug between 80% and 90% three times in a row to unlock a new world.",
+  "progressOf": "{done} / {total}",
+  "nightsTitle": "Nights off the charger",
+  "nightsHint": "Don't leave your phone plugged in all night. Every 7 nights in a row unlocks a world.",
+  "nightsCount": "{n} nights",
+  "bestStreak": "Best: {n}",
+  "unlockedEarly": "Unlocked early",
+  "noRewardsYet": "Your first reward is on its way.",
+  "newWorldUnlocked": "New world unlocked!",
+  "newWorldBody": "Thanks to your healthy charging streak.",
+  "alert80Toggle": "Notify me at 80%",
+  "alert80Title": "80% reached",
+  "alert80Body": "Unplug now to keep your healthy charging streak.",
+  "weeklyToggle": "Weekly summary",
+  "weeklyTitle": "Your charging week",
+  "weeklyBody": "This week: {healthy} healthy unplugs and {nights} nights off the charger.",
+  "thisWeek": "This week",
+  "sessionsLabel": "Charges",
+  "healthyLabel": "Healthy",
+  "nightsLabel": "Good nights",
+  "openWorld": "Open",
+  "simulate": "Simulate 3 healthy charges",
+  "@progressOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@nightsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@bestStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@weeklyBody": {
+    "placeholders": {
+      "healthy": {
+        "type": "int"
+      },
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "ob1Title": "Plug in your charger",
+  "ob1Sub": "Charging feeds your world. Watch it fill up.",
+  "ob1Drag": "Not near a charger? Drag to fill.",
+  "ob2Title": "Tilt your phone",
+  "ob2Sub": "Every world follows your hand.",
+  "ob3Title": "Pick your style",
+  "ob3Sub": "You can change it anytime.",
+  "ob4Title": "Do you charge overnight?",
+  "ob4Sub": "Unplug at 80–90% and skip all-night charging to unlock new worlds for free.",
+  "yes": "Yes",
+  "no": "No",
+  "ob5Title": "Stay in the loop",
+  "ob5Sub": "A nudge at 80% and a weekly charging summary. No spam.",
+  "allowNotifications": "Allow notifications",
+  "notNow": "Not now",
+  "continueBtn": "Continue",
+  "setupTitle": "Make it automatic",
+  "setupSubIos": "Set up one Shortcuts automation. Juiceling then opens every time you plug in.",
+  "setupSubAndroid": "Give Juiceling these permissions so it can open when you plug in.",
+  "iosS1": "Open the Shortcuts app — not Settings.",
+  "iosS2": "Tap Automation at the bottom.",
+  "iosS3": "Tap + and choose Charger.",
+  "iosS4": "Select Is Connected and Run Immediately.",
+  "iosS5": "Add Juiceling's Charging World ⚡ action and tap Done.",
+  "mockAutomation": "Automation",
+  "mockCharger": "Charger",
+  "mockConnected": "Is Connected",
+  "mockRunNow": "Run Immediately",
+  "notificationsLabel": "Notifications",
+  "testIt": "Test it",
+  "testTitle": "Unplug, then plug in",
+  "testSubIos": "Go to the home screen, unplug your phone, then plug it back in. Juiceling should open by itself.",
+  "testSubAndroid": "Unplug your phone, then plug it back in. Juiceling should open by itself.",
+  "waiting": "Waiting for the charger…",
+  "successTitle": "It works!",
+  "successSub": "Juiceling will now greet you every time you charge.",
+  "done": "Done",
+  "didntOpen": "It didn't open",
+  "troubleTitle": "Let's fix it",
+  "troubleIos1": "Make sure you edited the automation in the Shortcuts app, not in Settings.",
+  "troubleIos2": "Open the automation: it must not say Disabled, and Run Immediately must be selected.",
+  "troubleIos3": "The action must be Juiceling → Charging World. Restart the phone if it still doesn't run.",
+  "troubleAndroid1": "Turn on Open when charger connects.",
+  "troubleAndroid2": "Allow display over other apps, or tap the notification that appears.",
+  "troubleAndroid3": "If your phone closes background apps, turn off battery optimization for Juiceling.",
+  "tryAgain": "Try again",
+  "skip": "Skip",
+  "setupAgain": "Run setup wizard again",
+  "openShortcutsApp": "Open Shortcuts",
+  "paywallTitle": "Unlock every world",
+  "feat1": "110 living worlds that react to charging",
+  "feat2": "Opens by itself when you plug in",
+  "feat3": "New worlds every week",
+  "planYearly": "Yearly",
+  "planMonthly": "Monthly",
+  "planLifetime": "Lifetime",
+  "mostPopular": "Most popular",
+  "freeTrialDays": "{days} days free",
+  "perMonth": "{price}/month",
+  "oneTimePayment": "One-time payment",
+  "startTrial": "Start free trial",
+  "legalTrial": "{days} days free, then {price} per year. Renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your account settings.",
+  "legalYearly": "{price} per year. Renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your account settings.",
+  "legalMonthly": "{price} per month. Renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your account settings.",
+  "legalLifetime": "One-time payment of {price}. No subscription.",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfUse": "Terms of Use (EULA)",
+  "restorePurchases": "Restore Purchases",
+  "restoreDone": "Your purchases were restored.",
+  "restoreNone": "No previous purchases were found.",
+  "storeUnavailable": "The store isn't available right now. Please try again later.",
+  "purchaseFailed": "The purchase didn't go through. You weren't charged.",
+  "debugContinue": "Continue (debug)",
+  "proBadge": "PRO",
+  "@freeTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@perMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@legalTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@legalYearly": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@legalMonthly": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@legalLifetime": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "language": "Language",
+  "systemDefault": "System default",
+  "sectionGeneral": "General",
+  "sectionPurchases": "Purchases",
+  "sectionAbout": "About",
+  "manageSubscription": "Manage subscription",
+  "supportFeedback": "Support & feedback",
+  "developer": "Developer",
+  "appVersion": "Version",
+  "automationSetup": "Automation & lock screen",
+  "proActive": "Juiceling Pro is active",
+  "getPro": "Get Juiceling Pro",
+  "watchAdTry": "Watch an ad, try it for 24 hours",
+  "adNotReady": "No ad available right now. Try again in a moment.",
+  "notifChannel": "Healthy charging"
+}

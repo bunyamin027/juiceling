@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 400 400" role="img" aria-label="Juiceling ikonu: içi meyve suyuyla dolan sevimli yuvarlak maskot">
+<defs>
+<linearGradient id="b-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#FFE3BC"/></linearGradient>
+<linearGradient id="b-juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB13D"/><stop offset="1" stop-color="#FF7A1F"/></linearGradient>
+<clipPath id="b-body"><circle cx="200" cy="222" r="122"/></clipPath>
+</defs>
+<rect width="400" height="400" fill="url(#b-bg)"/>
+<ellipse cx="200" cy="352" rx="96" ry="12" fill="#C9822F" fill-opacity="0.18"/>
+<circle cx="200" cy="222" r="122" fill="#FFE2A8"/>
+<g clip-path="url(#b-body)">
+<path d="M70 196 Q110 180 150 196 T230 196 T310 196 T390 196 V360 H70 Z" fill="url(#b-juice)"/>
+<circle cx="150" cy="300" r="8" fill="#FFFFFF" fill-opacity="0.35"/>
+<circle cx="262" cy="282" r="6" fill="#FFFFFF" fill-opacity="0.35"/>
+</g>
+<circle cx="200" cy="222" r="122" fill="none" stroke="#E5862A" stroke-width="6"/>
+<path d="M124 150 C136 128 156 114 178 108" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M200 100 C200 86 202 76 206 66" stroke="#2F9E6A" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M205 74 C222 52 250 50 264 60 C250 80 224 84 205 74 Z" fill="#3FCB8B"/>
+<ellipse cx="164" cy="226" rx="13" ry="17" fill="#2B1B12"/>
+<ellipse cx="236" cy="226" rx="13" ry="17" fill="#2B1B12"/>
+<circle cx="168" cy="219" r="4.5" fill="#FFFFFF"/>
+<circle cx="240" cy="219" r="4.5" fill="#FFFFFF"/>
+<path d="M186 258 Q200 270 214 258" stroke="#2B1B12" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="134" cy="258" rx="14" ry="9" fill="#FF5E5E" fill-opacity="0.35"/>
+<ellipse cx="266" cy="258" rx="14" ry="9" fill="#FF5E5E" fill-opacity="0.35"/>
+</svg>

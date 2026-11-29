@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_title">Juiceling est prêt</string>
+    <string name="service_text">Ouvre ton monde au branchement.</string>
+    <string name="plug_title">Chargeur branché</string>
+    <string name="plug_text">Touche pour lancer ton spectacle de charge.</string>
+    <string name="channel_service">Surveillance du chargeur</string>
+    <string name="channel_plug">Chargeur branché</string>
+    <string name="wallpaper_description">Ton monde Juiceling, vivant sur l\'écran d\'accueil.</string>
+</resources>
