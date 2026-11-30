@@ -33,4 +33,10 @@ Legend: ✅ done · ⏳ in progress · 👤 user task · ⬜ not started
 - ✅ Submit for review (user confirmed)
 
 ## Google Play Console (phase 14)
-- ⬜ App, closed test 12 testers × 14 days (personal account), subscriptions, Data safety, IARC, permission declarations, AAB
+- ✅ Organization account → no 12 testers × 14 days rule
+- ✅ App created; store listing 5 languages; category Personalization; contact info
+- ✅ App content: privacy, ads, app access (promo codes in build/play_promo_codes_review.csv, not committed), IARC, target audience 13+, data safety, ad ID, gov/finance/health, trader
+- ✅ Products: juiceling_monthly (monthly 4.99), juiceling_yearly (yearly 49.99 + trial-3d offer), juiceling_lifetime (99.99)
+- ✅ Upload key: ~/Desktop/mobil/android-keys/juiceling/ (back it up!); AAB 1.0.0 (2) in internal-test draft
+- ⬜ RevenueCat: Play app + service account JSON → goog_ key in lib/core/config.dart → new AAB
+- ⬜ Production release + permission declarations (foreground service specialUse, overlay) → submit (user confirms)
