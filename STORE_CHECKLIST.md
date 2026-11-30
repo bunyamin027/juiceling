@@ -26,11 +26,11 @@ Legend: ✅ done · ⏳ in progress · 👤 user task · ⬜ not started
 - ✅ Metadata, name and subtitle in 5 languages
 - ✅ Screenshots 6.3" + iPhone Duo, header/search assets, EN app preview (iPhone only, no iPad)
 - ✅ IAP review screenshots, group display name, availability 174 countries (no China)
-- ⏳ Add the 3 IAPs to the review submission (Add for Review — user confirms)
+- ✅ Submitted 2026-11-30: iOS 1.0 (build 2) + 3 IAPs + group — Waiting for Review
 - ✅ App Review notes + contact
 - ✅ Build 1.0.0 (2) attached to version 1.0
 - ✅ App price Free, availability 174 countries (no China), Mac availability off
-- ⬜ Submit for review (user confirms first)
+- ✅ Submit for review (user confirmed)
 
 ## Google Play Console (phase 14)
 - ⬜ App, closed test 12 testers × 14 days (personal account), subscriptions, Data safety, IARC, permission declarations, AAB
