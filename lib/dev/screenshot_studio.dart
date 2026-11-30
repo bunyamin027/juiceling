@@ -19,11 +19,12 @@ import '../worlds/world_view.dart';
 const _langs = ['en', 'tr', 'de', 'fr', 'ar'];
 
 class _Target {
-  const _Target(this.name, this.w, this.h, this.ratio, this.android);
+  const _Target(this.name, this.w, this.h, this.ratio, this.android, [this.phoneAspect]);
   final String name;
   final int w, h;
   final double ratio;
   final bool android;
+  final double? phoneAspect;
 }
 
 const _targets = [
@@ -31,6 +32,7 @@ const _targets = [
   _Target('ios_6.3', 1206, 2622, 3, false),
   _Target('ios_6.5', 1284, 2778, 3, false),
   _Target('android_phone', 1080, 1920, 3, true),
+  _Target('ios_duo', 1398, 2034, 3, false, 1.42),
 ];
 
 const _captions = <String, List<String>>{
@@ -131,7 +133,7 @@ class _ScreenshotStudioState extends State<ScreenshotStudio> {
       final logical = Size(t.w / t.ratio, t.h / t.ratio);
       for (final lang in _langs) {
         for (var i = 0; i < 6; i++) {
-          await _shot(logical, t.ratio, _Localized(lang: lang, child: _Frame(index: i, lang: lang, android: t.android)),
+          await _shot(logical, t.ratio, _Localized(lang: lang, child: _Frame(index: i, lang: lang, android: t.android, phoneAspect: t.phoneAspect)),
               '${widget.out}/${t.name}/$lang/0${i + 1}.png');
         }
       }
@@ -140,6 +142,14 @@ class _ScreenshotStudioState extends State<ScreenshotStudio> {
       for (final lang in _langs) {
         await _shot(const Size(512, 250), 2, _Localized(lang: lang, child: _FeatureGraphic(lang: lang)),
             '${widget.out}/android_feature/$lang/feature_1024x500.png');
+      }
+    }
+    if (only.isEmpty || only.contains('banner')) {
+      for (final lang in _langs) {
+        await _shot(const Size(1280, 1646 / 3), 3, _Localized(lang: lang, child: _Banner(lang: lang, panels: 7)),
+            '${widget.out}/ios_header/$lang/header_3840x1646.png');
+        await _shot(const Size(960, 640), 2, _Localized(lang: lang, child: _Banner(lang: lang, panels: 3)),
+            '${widget.out}/ios_search/$lang/search_1920x1280.png');
       }
     }
     debugPrint('SHOTS DONE');
@@ -190,10 +200,11 @@ class _Localized extends StatelessWidget {
 
 /// Caption on top, phone below.
 class _Frame extends StatelessWidget {
-  const _Frame({required this.index, required this.lang, required this.android});
+  const _Frame({required this.index, required this.lang, required this.android, this.phoneAspect});
   final int index;
   final String lang;
   final bool android;
+  final double? phoneAspect;
 
   static final _worlds = [
     _pick(Engine.geometry, Collection.crystal),
@@ -250,7 +261,7 @@ class _Frame extends StatelessWidget {
           Expanded(
             child: Align(
               alignment: Alignment.topCenter,
-              child: _Phone(width: w * 0.78, android: android, child: phone),
+              child: _Phone(width: w * (phoneAspect != null ? 0.84 : 0.78), android: android, aspect: phoneAspect, child: phone),
             ),
           ),
         ]),
@@ -260,14 +271,15 @@ class _Frame extends StatelessWidget {
 }
 
 class _Phone extends StatelessWidget {
-  const _Phone({required this.width, required this.android, required this.child});
+  const _Phone({required this.width, required this.android, required this.child, this.aspect});
+  final double? aspect;
   final double width;
   final bool android;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final h = width * (android ? 2.0 : 2.16);
+    final h = width * (aspect ?? (android ? 2.0 : 2.16));
     final r = width * (android ? 0.09 : 0.14);
     return Container(
       width: width,
@@ -582,7 +594,7 @@ class _Widgets extends StatelessWidget {
         Container(color: Colors.black54),
         Padding(
           padding: EdgeInsets.fromLTRB(20 * s, c.maxHeight * 0.09, 20 * s, 0),
-          child: Column(children: [
+          child: SingleChildScrollView(physics: const NeverScrollableScrollPhysics(), child: Column(children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               tile(w: 160 * s, h: 160 * s, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ring(56 * s, 0.83),
@@ -616,7 +628,7 @@ class _Widgets extends StatelessWidget {
                 ),
               ]),
             ),
-          ]),
+          ])),
         ),
       ]);
     });
@@ -733,6 +745,174 @@ class _FeatureGraphic extends StatelessWidget {
           ]),
         ),
       ]),
+    );
+  }
+}
+
+/// Landscape artwork for the App Store header (wide) and search results asset.
+class _Banner extends StatelessWidget {
+  const _Banner({required this.lang, required this.panels});
+  final String lang;
+  final int panels;
+
+  static final _list = [
+    _pick(Engine.liquid, Collection.ocean),
+    _pick(Engine.voxel, Collection.neon),
+    _pick(Engine.city, Collection.cosmos),
+    _pick(Engine.geometry, Collection.crystal),
+    _pick(Engine.parallax, Collection.candy),
+    _pick(Engine.wave, Collection.neon),
+    _pick(Engine.sky, Collection.cosmos),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final tagline = _captions[lang]![0].replaceAll('\n', ' ');
+    final wide = panels > 3;
+    final charges = [0.45, 0.7, 0.55, 0.85, 0.6, 0.9, 0.5];
+    return LayoutBuilder(builder: (context, c) {
+      final h = c.maxHeight;
+      return Container(
+        color: const Color(0xFF05060A),
+        child: Stack(fit: StackFit.expand, children: [
+          Row(children: [
+            for (var i = 0; i < panels; i++)
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(h * 0.015),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(h * 0.04),
+                    child: WorldView(preset: _list[i], charge: ValueNotifier(charges[i])),
+                  ),
+                ),
+              ),
+          ]),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: wide
+                  ? const RadialGradient(radius: 0.75, colors: [Color(0xE6000000), Color(0x00000000)])
+                  : const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0x00000000), Color(0x00000000), Color(0xEE000000)],
+                      stops: [0, 0.45, 1]),
+            ),
+          ),
+          Align(
+            alignment: wide ? Alignment.center : const Alignment(0, 0.82),
+            child: FractionallySizedBox(
+              widthFactor: wide ? 0.42 : 0.86,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                ShaderMask(
+                  shaderCallback: (r) => const LinearGradient(colors: [Color(0xFF39E6A0), Color(0xFF4FC3F7), Color(0xFFB388FF)]).createShader(r),
+                  child: FittedBox(
+                    child: Text('Juiceling', style: TextStyle(fontSize: h * 0.2, fontWeight: FontWeight.w900, color: Colors.white, height: 1)),
+                  ),
+                ),
+                SizedBox(height: h * 0.025),
+                FittedBox(
+                  child: Text(tagline,
+                      style: TextStyle(
+                          fontSize: h * 0.07,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          shadows: const [Shadow(color: Colors.black, blurRadius: 12)])),
+                ),
+              ]),
+            ),
+          ),
+        ]),
+      );
+    });
+  }
+}
+
+/// Full-screen reel for the App Store app preview video (recorded from the simulator).
+/// Run: `flutter run --dart-define=PREVIEW=1`, then record with `xcrun simctl io <id> recordVideo`.
+class PreviewReel extends StatefulWidget {
+  const PreviewReel({super.key});
+
+  @override
+  State<PreviewReel> createState() => _PreviewReelState();
+}
+
+class _PreviewReelState extends State<PreviewReel> with SingleTickerProviderStateMixin {
+  static final _worlds = [
+    _pick(Engine.geometry, Collection.crystal),
+    _pick(Engine.liquid, Collection.ocean),
+    _pick(Engine.city, Collection.cosmos),
+    _pick(Engine.voxel, Collection.neon),
+    _pick(Engine.wave, Collection.neon),
+  ];
+  static const _seg = 5.0;
+  late final _c = AnimationController(vsync: this, duration: Duration(milliseconds: (_seg * _worlds.length * 1000).round()))
+    ..addListener(_tick);
+  final _level = ValueNotifier<double>(0.18);
+  int _i = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(const Duration(seconds: 6), () {
+      debugPrint('REEL START');
+      if (mounted) _c.forward();
+    });
+  }
+
+  void _tick() {
+    final t = _c.value * _worlds.length;
+    final i = math.min(t.floor(), _worlds.length - 1);
+    final f = (t - i).clamp(0.0, 1.0);
+    _level.value = 0.18 + 0.12 * i + Curves.easeInOut.transform(f) * 0.3;
+    if (i != _i) setState(() => _i = i);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    _level.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = _worlds[_i];
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.dark(useMaterial3: true),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('en'),
+      home: Builder(builder: (context) {
+        final l = AppLocalizations.of(context);
+        return Scaffold(
+          backgroundColor: Colors.black,
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 600),
+            child: Stack(key: ValueKey(p.id), fit: StackFit.expand, children: [
+              WorldView(preset: p, charge: _level),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0, 0.3, 0.8, 1],
+                    colors: [Color(0xAA000000), Colors.transparent, Colors.transparent, Color(0x88000000)],
+                  ),
+                ),
+              ),
+              SafeArea(
+                child: Column(children: [
+                  const SizedBox(height: 8),
+                  const Text('9:41', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500, color: Colors.white70, letterSpacing: 1)),
+                  const SizedBox(height: 4),
+                  ChargeHud(level: _level, accent: p.palette[3], caption: l.charging),
+                ]),
+              ),
+            ]),
+          ),
+        );
+      }),
     );
   }
 }

@@ -33,6 +33,7 @@ Future<void> main() async {
   await Future.wait([ShaderCache.load(), AppPrefs.load()]);
   const shots = String.fromEnvironment('SHOTS');
   if (kDebugMode && shots.isNotEmpty) return runApp(const ScreenshotStudio(out: shots));
+  if (kDebugMode && const bool.fromEnvironment('PREVIEW')) return runApp(const PreviewReel());
   Automation.init();
   Tilt.start();
   await Perf.start();
