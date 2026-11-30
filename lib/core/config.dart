@@ -2,7 +2,7 @@
 class AppConfig {
   /// RevenueCat public SDK keys (Project settings → API keys).
   static const revenueCatAppleKey = 'appl_JAaBjxWfuZyyuXMpgiKNANSbgRf';
-  static const revenueCatGoogleKey = 'goog_REPLACE_ME';
+  static const revenueCatGoogleKey = 'goog_MNwFFmLLMyuCYqUVaKcmzgWoaZP';
 
   /// Entitlement that unlocks everything.
   static const entitlement = 'pro';
