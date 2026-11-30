@@ -18,15 +18,18 @@ Legend: ✅ done · ⏳ in progress · 👤 user task · ⬜ not started
 - ✅ Subscription group "Juiceling Pro": monthly $4.99, yearly $49.99 (3-day trial), lifetime $99.99 (non-consumable)
 - ✅ Paid Apps Agreement active
 - ✅ RevenueCat: In-App Purchase key P9N787C3K4, products, `pro` entitlement, `default` offering
-- ⬜ Category: Utilities (secondary: Lifestyle)
-- ⬜ App Privacy: Usage Data + Identifiers (analytics, advertising); tracking only with ATT consent
-- ⬜ Age rating questionnaire (4+)
-- ⬜ Privacy URL, support URL, EULA (standard Apple EULA)
-- ⬜ Metadata in 5 languages (from `store/appstore/<lang>/`)
-- ⬜ Screenshots 6.9" and 6.5" (from `store/screenshots/ios_*`)
-- ⬜ IAP review screenshots + attach IAPs to version 1.0
-- ⬜ App Review notes (`store/appstore/review_notes.txt`)
-- ⬜ Build uploaded → TestFlight internal test
+- ✅ Category: Utilities (secondary: Lifestyle)
+- ✅ App Privacy labels published
+- ✅ Age rating (4+)
+- ✅ Privacy URL, support URL, EULA (standard Apple EULA)
+- 👤 Paste `store/privacy_policy_juiceling.md` into kahramanapp.com/privacy
+- ✅ Metadata, name and subtitle in 5 languages
+- ✅ Screenshots 6.3" + iPhone Duo, header/search assets, EN app preview (iPhone only, no iPad)
+- ✅ IAP review screenshots, group display name, availability 174 countries (no China)
+- ⏳ Add the 3 IAPs to the review submission (Add for Review — user confirms)
+- ✅ App Review notes + contact
+- ✅ Build 1.0.0 (2) attached to version 1.0
+- ✅ App price Free, availability 174 countries (no China), Mac availability off
 - ⬜ Submit for review (user confirms first)
 
 ## Google Play Console (phase 14)
