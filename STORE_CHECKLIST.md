@@ -38,5 +38,5 @@ Legend: ✅ done · ⏳ in progress · 👤 user task · ⬜ not started
 - ✅ App content: privacy, ads, app access (promo codes in build/play_promo_codes_review.csv, not committed), IARC, target audience 13+, data safety, ad ID, gov/finance/health, trader
 - ✅ Products: juiceling_monthly (monthly 4.99), juiceling_yearly (yearly 49.99 + trial-3d offer), juiceling_lifetime (99.99)
 - ✅ Upload key: ~/Desktop/mobil/android-keys/juiceling/ (back it up!); AAB 1.0.0 (2) in internal-test draft
-- ⬜ RevenueCat: Play app + service account JSON → goog_ key in lib/core/config.dart → new AAB
-- ⬜ Production release + permission declarations (foreground service specialUse, overlay) → submit (user confirms)
+- ✅ RevenueCat Play app, goog_ key, service account revenuecat@juiceling (JSON in android-keys/juiceling), products → pro + default (purchase check validates after launch)
+- ✅ Submitted 2026-12-01: production 1.0.0 (4), 178 countries, FGS declaration with video https://youtube.com/shorts/OmXSIR0-8KI — In review
