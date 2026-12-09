@@ -157,5 +157,9 @@
   "getPro": "Juiceling Pro holen",
   "watchAdTry": "Werbung ansehen, 24 Stunden testen",
   "adNotReady": "Gerade keine Werbung verfügbar. Versuche es gleich noch einmal.",
-  "notifChannel": "Gesundes Laden"
+  "notifChannel": "Gesundes Laden",
+  "haveCode": "Hast du einen Code?",
+  "enterCode": "Code eingeben",
+  "redeemCode": "Einlösen",
+  "codeInvalid": "Dieser Code ist ungültig."
 }

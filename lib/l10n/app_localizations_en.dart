@@ -530,4 +530,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifChannel => 'Healthy charging';
+
+  @override
+  String get haveCode => 'Have a code?';
+
+  @override
+  String get enterCode => 'Enter your code';
+
+  @override
+  String get redeemCode => 'Redeem';
+
+  @override
+  String get codeInvalid => 'This code is not valid.';
 }

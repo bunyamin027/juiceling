@@ -530,4 +530,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifChannel => 'Sağlıklı şarj';
+
+  @override
+  String get haveCode => 'Kodun var mı?';
+
+  @override
+  String get enterCode => 'Kodunu gir';
+
+  @override
+  String get redeemCode => 'Kullan';
+
+  @override
+  String get codeInvalid => 'Bu kod geçerli değil.';
 }

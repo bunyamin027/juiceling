@@ -150,6 +150,33 @@ class _PaywallPageState extends State<PaywallPage> with SingleTickerProviderStat
     ));
   }
 
+  Future<void> _redeem() async {
+    final l = AppLocalizations.of(context);
+    final ctrl = TextEditingController();
+    final code = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.enterCode),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          autocorrect: false,
+          onSubmitted: (v) => Navigator.of(c).pop(v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(c).pop(), child: Text(MaterialLocalizations.of(c).cancelButtonLabel)),
+          TextButton(onPressed: () => Navigator.of(c).pop(ctrl.text), child: Text(l.redeemCode)),
+        ],
+      ),
+    );
+    if (code == null || code.trim().isEmpty || !mounted) return;
+    final ok = await Pro.instance.redeemCode(code);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.codeInvalid)));
+    }
+  }
+
   String _legal(AppLocalizations l) {
     final p = _package(_selected);
     if (p == null) return '';
@@ -285,6 +312,11 @@ class _PaywallPageState extends State<PaywallPage> with SingleTickerProviderStat
                 child: Text(l.termsOfUse, style: const TextStyle(fontSize: 12, color: Colors.white60)),
               ),
             ]),
+            if (Pro.codesSupported)
+              TextButton(
+                onPressed: _busy ? null : _redeem,
+                child: Text(l.haveCode, style: const TextStyle(fontSize: 12, color: Colors.white54)),
+              ),
             if (kDebugMode)
               TextButton(onPressed: Pro.instance.debugUnlock, child: Text(l.debugContinue)),
           ]),

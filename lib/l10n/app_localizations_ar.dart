@@ -526,4 +526,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifChannel => 'شحن صحي';
+
+  @override
+  String get haveCode => 'هل لديك رمز؟';
+
+  @override
+  String get enterCode => 'أدخل الرمز';
+
+  @override
+  String get redeemCode => 'استخدام';
+
+  @override
+  String get codeInvalid => 'هذا الرمز غير صالح.';
 }

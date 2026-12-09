@@ -157,5 +157,9 @@
   "getPro": "Passer à Juiceling Pro",
   "watchAdTry": "Regarder une pub, l'essayer 24 heures",
   "adNotReady": "Aucune pub disponible pour le moment. Réessaie dans un instant.",
-  "notifChannel": "Recharge saine"
+  "notifChannel": "Recharge saine",
+  "haveCode": "Vous avez un code ?",
+  "enterCode": "Saisissez votre code",
+  "redeemCode": "Utiliser",
+  "codeInvalid": "Ce code n'est pas valide."
 }

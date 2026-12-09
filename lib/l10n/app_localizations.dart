@@ -1051,6 +1051,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Healthy charging'**
   String get notifChannel;
+
+  /// No description provided for @haveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a code?'**
+  String get haveCode;
+
+  /// No description provided for @enterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your code'**
+  String get enterCode;
+
+  /// No description provided for @redeemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem'**
+  String get redeemCode;
+
+  /// No description provided for @codeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not valid.'**
+  String get codeInvalid;
 }
 
 class _AppLocalizationsDelegate

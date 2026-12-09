@@ -274,5 +274,9 @@
   "getPro": "Get Juiceling Pro",
   "watchAdTry": "Watch an ad, try it for 24 hours",
   "adNotReady": "No ad available right now. Try again in a moment.",
-  "notifChannel": "Healthy charging"
+  "notifChannel": "Healthy charging",
+  "haveCode": "Have a code?",
+  "enterCode": "Enter your code",
+  "redeemCode": "Redeem",
+  "codeInvalid": "This code is not valid."
 }

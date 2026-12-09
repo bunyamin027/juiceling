@@ -533,4 +533,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notifChannel => 'Gesundes Laden';
+
+  @override
+  String get haveCode => 'Hast du einen Code?';
+
+  @override
+  String get enterCode => 'Code eingeben';
+
+  @override
+  String get redeemCode => 'Einlösen';
+
+  @override
+  String get codeInvalid => 'Dieser Code ist ungültig.';
 }

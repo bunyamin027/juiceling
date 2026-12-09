@@ -1,8 +1,12 @@
 import 'dart:io';
 
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'config.dart';
 
@@ -20,9 +24,31 @@ class Pro extends ChangeNotifier {
   /// Debug builds can unlock to test gated screens without a store account.
   bool _debugUnlocked = false;
 
-  bool get unlocked => isPro || _debugUnlocked;
+  /// Android only: Pro unlocked on this device with an access code (app review, gifts).
+  /// Not offered on iOS (App Store guideline 3.1.1).
+  bool codeUnlocked = false;
+  static const _codeKey = 'pro_code_unlocked';
+
+  bool get unlocked => isPro || _debugUnlocked || codeUnlocked;
+
+  static bool get codesSupported => Platform.isAndroid;
+
+  /// Returns true and unlocks Pro on this device if [code] is a valid access code.
+  Future<bool> redeemCode(String code) async {
+    if (!codesSupported) return false;
+    final c = code.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    final h = sha256.convert(utf8.encode('juiceling:$c')).toString();
+    if (!AppConfig.accessCodeHashes.contains(h)) return false;
+    codeUnlocked = true;
+    (await SharedPreferences.getInstance()).setBool(_codeKey, true);
+    notifyListeners();
+    return true;
+  }
 
   Future<void> init() async {
+    if (codesSupported) {
+      codeUnlocked = (await SharedPreferences.getInstance()).getBool(_codeKey) ?? false;
+    }
     final key = Platform.isIOS ? AppConfig.revenueCatAppleKey : AppConfig.revenueCatGoogleKey;
     if (key.contains('REPLACE')) {
       debugPrint('Pro: RevenueCat key missing; store disabled.');

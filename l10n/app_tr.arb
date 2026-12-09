@@ -157,5 +157,9 @@
   "getPro": "Juiceling Pro'ya geç",
   "watchAdTry": "Reklam izle, 24 saat dene",
   "adNotReady": "Şu an reklam yok. Birazdan tekrar dene.",
-  "notifChannel": "Sağlıklı şarj"
+  "notifChannel": "Sağlıklı şarj",
+  "haveCode": "Kodun var mı?",
+  "enterCode": "Kodunu gir",
+  "redeemCode": "Kullan",
+  "codeInvalid": "Bu kod geçerli değil."
 }

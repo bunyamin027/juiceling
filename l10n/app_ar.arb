@@ -157,5 +157,9 @@
   "getPro": "احصل على Juiceling Pro",
   "watchAdTry": "شاهد إعلانًا وجرّبه 24 ساعة",
   "adNotReady": "لا يوجد إعلان الآن. حاول مرة أخرى بعد قليل.",
-  "notifChannel": "شحن صحي"
+  "notifChannel": "شحن صحي",
+  "haveCode": "هل لديك رمز؟",
+  "enterCode": "أدخل الرمز",
+  "redeemCode": "استخدام",
+  "codeInvalid": "هذا الرمز غير صالح."
 }
