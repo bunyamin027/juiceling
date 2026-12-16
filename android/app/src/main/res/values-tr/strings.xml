@@ -7,4 +7,6 @@
     <string name="channel_service">Şarj takibi</string>
     <string name="channel_plug">Şarj takıldı</string>
     <string name="wallpaper_description">Juiceling dünyan, ana ekranında canlı.</string>
+    <string name="alert80_title">%80\'e ulaştın</string>
+    <string name="alert80_text">Serini sürdürmek için şimdi fişten çek.</string>
 </resources>

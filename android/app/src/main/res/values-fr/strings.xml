@@ -7,4 +7,6 @@
     <string name="channel_service">Surveillance du chargeur</string>
     <string name="channel_plug">Chargeur branché</string>
     <string name="wallpaper_description">Ton monde Juiceling, vivant sur l\'écran d\'accueil.</string>
+    <string name="alert80_title">80 % atteints</string>
+    <string name="alert80_text">Débranche maintenant pour garder ta série.</string>
 </resources>

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import '../../core/analytics.dart';
 import 'dart:ui';
 
@@ -71,6 +72,7 @@ class Rewards extends ChangeNotifier {
     Charging.instance.sessionSaved.listen((_) => refresh());
     Charging.instance.addListener(_updateAlert80);
     AppPrefs.alert80.addListener(_updateAlert80);
+    AppPrefs.autoStart.addListener(_updateAlert80);
     AppPrefs.weeklySummary.addListener(_scheduleWeekly);
     AppPrefs.locale.addListener(() {
       _alertAt = null;
@@ -118,7 +120,14 @@ class Rewards extends ChangeNotifier {
       }
       return;
     }
-    final at = DateTime.now().add(eta);
+    // The native charger watcher (Android) notifies at the real 80%; no estimate needed then.
+    if (Platform.isAndroid && AppPrefs.autoStart.value) {
+      if (_alertAt != null) Notifications.cancel(Notifications.idAlert80);
+      _alertAt = null;
+      return;
+    }
+    // Rather a little late than early: the notification says 80% is reached.
+    final at = DateTime.now().add(eta * 1.1 + const Duration(minutes: 1));
     if (_alertAt != null && at.difference(_alertAt!).abs() < const Duration(minutes: 2)) return;
     _alertAt = at;
     Notifications.scheduleAt(Notifications.idAlert80, at, _l.alert80Title, _l.alert80Body, _l.notifChannel);

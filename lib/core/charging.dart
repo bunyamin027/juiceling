@@ -71,12 +71,13 @@ class Charging extends ChangeNotifier {
   /// Estimated time until [target] percent while charging (null when not charging or already there).
   Duration? timeTo(int target) {
     if (!isCharging || level >= target) return null;
-    double perMinute = 1.0;
+    // Fallback is deliberately slow; whole-percent readings over a short window overestimate the rate.
+    double perMinute = 0.6;
     if (_samples.length >= 2) {
       final first = _samples.first, last = _samples.last;
       final minutes = last.$1.difference(first.$1).inSeconds / 60;
       final gained = last.$2 - first.$2;
-      if (minutes >= 2 && gained > 0) perMinute = gained / minutes;
+      if (minutes >= 5 && gained >= 3) perMinute = (gained - 1) / minutes;
     }
     // Charging slows down above 80%.
     final fast = (target.clamp(0, 80) - level).clamp(0, 100) / perMinute;

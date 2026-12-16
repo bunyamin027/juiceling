@@ -7,4 +7,6 @@
     <string name="channel_service">Ladegerät-Wächter</string>
     <string name="channel_plug">Ladegerät verbunden</string>
     <string name="wallpaper_description">Deine Juiceling-Welt, lebendig auf dem Startbildschirm.</string>
+    <string name="alert80_title">80 % erreicht</string>
+    <string name="alert80_text">Stecke jetzt ab, um deine Serie zu halten.</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="channel_service">مراقبة الشاحن</string>
     <string name="channel_plug">تم توصيل الشاحن</string>
     <string name="wallpaper_description">عالم Juiceling حيّ على شاشتك الرئيسية.</string>
+    <string name="alert80_title">وصلت إلى 80٪</string>
+    <string name="alert80_text">افصل الآن للحفاظ على سلسلتك.</string>
 </resources>

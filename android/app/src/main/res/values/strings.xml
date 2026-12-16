@@ -7,4 +7,6 @@
     <string name="channel_service">Charger watcher</string>
     <string name="channel_plug">Charger connected</string>
     <string name="wallpaper_description">Your Juiceling world, alive on your home screen.</string>
+    <string name="alert80_title">80% reached</string>
+    <string name="alert80_text">Unplug now to keep your healthy charging streak.</string>
 </resources>

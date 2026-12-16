@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.os.BatteryManager
 import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
@@ -25,7 +26,10 @@ import androidx.core.content.ContextCompat
 class ChargeService : Service() {
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == Intent.ACTION_POWER_CONNECTED) onPlugged()
+            when (intent.action) {
+                Intent.ACTION_POWER_CONNECTED -> onPlugged()
+                Intent.ACTION_BATTERY_CHANGED -> onBattery(intent)
+            }
         }
     }
 
@@ -45,7 +49,9 @@ class ChargeService : Service() {
         val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, ID_SERVICE, notification, type)
         ContextCompat.registerReceiver(
-            this, receiver, IntentFilter(Intent.ACTION_POWER_CONNECTED), ContextCompat.RECEIVER_NOT_EXPORTED
+            this, receiver,
+            IntentFilter().apply { addAction(Intent.ACTION_POWER_CONNECTED); addAction(Intent.ACTION_BATTERY_CHANGED) },
+            ContextCompat.RECEIVER_NOT_EXPORTED
         )
     }
 
@@ -76,6 +82,34 @@ class ChargeService : Service() {
         }
     }
 
+    private var alerted80 = false
+
+    /** "80% reached", sent at the real battery level (only while charging and if the user asked for it). */
+    private fun onBattery(intent: Intent) {
+        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        if (level < 0 || scale <= 0) return
+        val pct = level * 100 / scale
+        val charging = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+        if (!charging || pct < 80) {
+            if (!charging || pct < 78) alerted80 = false
+            return
+        }
+        if (alerted80) return
+        alerted80 = true
+        val prefs = getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+        if (!prefs.getBoolean("flutter.alert_80", false)) return
+        val n = NotificationCompat.Builder(this, CHANNEL_PLUG)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_charging)
+            .setContentTitle(getString(R.string.alert80_title))
+            .setContentText(getString(R.string.alert80_text))
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(openAppIntent(null))
+            .build()
+        getSystemService(NotificationManager::class.java).notify(ID_ALERT80, n)
+    }
+
     private fun openAppIntent(action: String?): PendingIntent {
         val i = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
         if (action != null) i.putExtra(MainActivity.EXTRA_ACTION, action)
@@ -99,6 +133,7 @@ class ChargeService : Service() {
         private const val CHANNEL_PLUG = "juiceling_plug"
         private const val ID_SERVICE = 41
         private const val ID_PLUG = 42
+        private const val ID_ALERT80 = 43
 
         fun start(context: Context) =
             ContextCompat.startForegroundService(context, Intent(context, ChargeService::class.java))
