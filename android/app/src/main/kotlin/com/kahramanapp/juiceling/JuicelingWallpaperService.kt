@@ -45,7 +45,8 @@ class JuicelingWallpaperService : WallpaperService() {
             super.onCreate(surfaceHolder)
             // Render at half resolution; the compositor scales it up (keeps the GPU and battery cool).
             val dm = resources.displayMetrics
-            surfaceHolder.setFixedSize(dm.widthPixels / 2, dm.heightPixels / 2)
+            // Not allowed for the real (non-preview) wallpaper on newer Android: it throws.
+            if (isPreview) runCatching { surfaceHolder.setFixedSize(dm.widthPixels / 2, dm.heightPixels / 2) }
             renderer = WorldRenderer(this@JuicelingWallpaperService)
             view = WallpaperGLView(this@JuicelingWallpaperService).apply {
                 setEGLContextClientVersion(3)
